@@ -21,7 +21,7 @@ REFERENCE_FASTA: "data/ref/human_g1k_v37.fasta.gz"
 REF_BUILD: "37"
 ```
 
-Description of each parameter:
+### Description of each parameter:
 
 **SAMPLE_KEY:** A file mapping sample IDs to BAM paths (tab-separated). Column names must be included as described below.
 
@@ -38,10 +38,13 @@ Sample_4	path_to/Sample_3.bam
 
 **REF_BUILD:** The reference build (e.g. *37* or *38*)
 
-Optional parameters:
+#### Optional parameters:
 
-**GTF:** A gencode GTF file to annotate SVs consequences (e.g. *gencode.v38lift37.annotation.nochr.gtf.gz*)
+**GTF:** A gencode GTF file to annotate SVs consequences (e.g. *gencode.v38lift37.annotation.nochr.gtf.gz*). Based on these genic annotations, the impact of each SVs can be defined as Loss of Function (LOF), Intragenic Exonic Duplication (DUP_LOF), Whole-Gene Copy Gain (COPY_GAIN), and Whole-Gene Inversion (INV_SPAN), as described at the gnomAD-SV consortium.
 
+**ANNOTATION_BED:** List of paths to BED files with custom annotations to be used for annotation of SVs. These BED file requires the following columns (chr, start, end, element_name). SVs overlapping coordinates described in any BED file will be indicated by the element_name appended to the INFO field.
 
+**SV_PANEL:** Path to a VCF file with SVs to be included in the genotyping step in addition to the discovered SVs
 
+**TMP_DIR:** Path to a temporary folder to be used by tools, if not the default `/tmp`
 
