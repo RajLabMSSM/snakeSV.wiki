@@ -48,3 +48,63 @@ Sample_4	path_to/Sample_3.bam
 
 **TMP_DIR:** Path to a temporary folder to be used by tools, if not the default `/tmp`
 
+## 3. Installation 
+
+### 3.1 Requirements:
+
+The mandatory requirements are a Linux environment with Python and Git. 
+The pipeline uses Conda environments to centralize all the tool management, but it can be easily customizable to include different tools and methods, not necessarily distributed by Anaconda (and derivatives).
+
+This step can be ignored if Anaconda is already installed in the system.
+
+```
+# Download Miniconda installer
+wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh
+
+# Set permissions to execute
+chmod +x Miniconda3-latest-Linux-x86_64.sh 	
+
+# Execute. Make sure to "yes" to add the conda to your PATH
+./Miniconda3-latest-Linux-x86_64.sh 		
+
+# Add channels
+conda config --add channels defaults
+conda config --add channels conda-forge
+conda config --add channels bioconda
+```
+
+### 3.2 Install snakeSV using Bioconda (recommended):
+
+Install snakeSV using Biconda:
+```
+conda install -c bioconda snakesv
+```
+
+Alternatively, install snakeSV in a separated environment (named "snakesv_env") with the command:
+```
+conda create -n snakesv_env -c bioconda snakesv
+conda activate snakesv_env # Command to activate the environment. To deactivate use "conda deactivate"
+```
+
+After installing, to test if everything is working well, you can run the pipeline with an example data set included.
+```
+# First create a folder to run the test
+mkdir snakesv_test
+cd snakesv_test
+
+# Run the snakeSV using example data.
+snakeSV --test_run
+```
+
+### 3.3 Clone snakeSV git repository:
+
+```
+# Clone the repo
+git clone https://github.com/RajLabMSSM/snakeSV.git
+
+# Go to the folder created
+cd snakeSV
+
+# Test run - Make sure you have snakemake installed in your system (conda install snakemake)
+snakemake -s workflow/Snakefile --configfile example/tiny/config.yaml --config workdir="example/tiny/files/" OUT_FOLDER="${PWD}/results_snakesv" --cores 1 --use-conda --use-singularity -p
+```
