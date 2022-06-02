@@ -109,3 +109,16 @@ cd snakeSV
 snakemake -s workflow/Snakefile --configfile example/tiny/config.yaml --config workdir="example/tiny/files/" OUT_FOLDER="${PWD}/results_snakesv" --cores 1 --use-conda --use-singularity -p
 ```
 
+## 4. HPC run:
+
+From a cloned repository, make a copy of cluster configuration file:
+```
+cp config/cluster_lsf.yaml cluster.yaml
+```
+
+Edit the file with your cluster specifications (threads, partitions, cpu/memory, etc) for each rule.
+
+Run snakeSV via wrapper (LSF example):
+```
+./snakejob -u cluster.yaml -c config/config.yaml
+```
